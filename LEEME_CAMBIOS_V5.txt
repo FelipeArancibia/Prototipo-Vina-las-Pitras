@@ -1,0 +1,51 @@
+LANDING V5 (Prototipo mejorado) - Raíces, vinos del campo Las Pitras
+Cambios respecto de la V4, derivados del testeo de la marcha blanca (7 usuarios, 28 observaciones)
+Para verlo: abrir index.html en el navegador.
+
+M1 - Galería ampliable (hallazgo H1: U1, U2 y U4 pidieron ver las fotos en grande)
+  - Cada foto de la galería es un botón con ícono de "ampliar" y el texto guía "Toca una fotografía para verla en grande".
+  - Visor a pantalla completa: flechas anterior/siguiente, contador "5 de 14", pie con la descripción de la foto,
+    cierre con X, con Escape o tocando fuera; deslizar con el dedo en móvil; teclado con flechas; el foco queda dentro del visor.
+  - La etiqueta de la foto principal pasa de "Ver galería +" a "Ver galería · 14 fotos" (más grande, verde oscuro, con ícono),
+    y se suma el botón "Ver galería de fotos" junto al texto (pedido de U4: que el botón de la galería se vea más).
+
+M2 - Accesos visibles al proceso y a la historia (hallazgo H2: 5 de 7 no ubicaron "Ver proceso"; 2 de 7 no ubicaron la historia)
+  - Menú: se agrega "Galería". "Historia" ahora abre directamente "Nuestra historia / Nuestros viñedos";
+    "Proceso" lleva a la sección, donde se abre el panel con la pestaña lateral.
+  - Pestaña lateral "Ver proceso" (único acceso dentro de la sección): más ancha (64 → 84 px en escritorio; 44 → 56 px en móvil),
+    con ícono circular color vino que pulsa, texto en color vino y un contorno color vino que sigue la forma
+    del fondo crema del botón (incluida la esquina redondeada).
+  - La frase en cursiva "Conocer el origen también es parte de disfrutar" se mantiene con su tamaño original como invitación,
+    y debajo queda el botón relleno color vino "Leer nuestra historia →" (cambia a "Ocultar nuestra historia" al abrirse).
+
+M3 - Información vigente (hallazgo H4, estándar E3)
+  - La ficha mantiene "Precio vigente". Mientras la viña no entregue los precios se muestra $xxxxx;
+    los precios reales se cargan en script.js, en CONFIG.precios (ej.: 'vino-cabernet-reserva': 6990) y aparecen con formato $6.990.
+  - El botón "Ver más reseñas" y su texto se ocultan mientras no exista el enlace (CONFIG.urlResenas).
+  - El número de WhatsApp se configura en CONFIG.whatsapp.
+  - Pie de página: "Actualizado: diciembre 2026".
+
+M5 - Peso de las imágenes (estándar E5)
+  - Carpeta img/movil: copias livianas (WebP con compresión) que el navegador usa solo en pantallas de hasta 900 px.
+    Las imágenes originales sin pérdida se mantienen en escritorio y en el visor ampliado.
+  - Carpeta img/miniaturas: miniaturas de la galería (los originales se cargan solo al ampliar).
+  - Carga diferida en el pase de fotos, el panel del proceso y las tarjetas de vino que no se ven al inicio.
+  - Medición (carga de la página): móvil 13,8 MB → 1,4 MB; recorrido completo con galería en móvil 14,7 MB → 2,6 MB;
+    escritorio, carga inicial 13,8 MB → 10,7 MB.
+
+Botón "Aa" de tamaño de letra (nuevo, accesibilidad)
+  - En el encabezado, junto al menú (en celular, junto al ícono del menú).
+  - Cada toque agranda la letra: normal → grande (112,5 %) → muy grande (125 %) → vuelve a normal.
+    Un indicador "+1" o "+2" muestra el nivel activo y un aviso breve confirma el cambio.
+  - Se recuerda el tamaño elegido en ese navegador.
+
+Aviso de mayoría de edad (nuevo)
+  - Al entrar aparece un recuadro "¿Eres mayor de 18 años?" que explica que el sitio presenta bebidas alcohólicas y que
+    la Ley N.º 19.925 prohíbe venderlas, ofrecerlas o promocionarlas a menores de 18 años.
+  - "Sí, soy mayor de 18" da acceso; "No, soy menor de 18" muestra un mensaje y no deja entrar.
+  - La respuesta se recuerda mientras la pestaña siga abierta: en una pestaña nueva el aviso vuelve a aparecer.
+
+Pendiente (no depende del código):
+  - M3: precios vigentes, número de WhatsApp y enlace de reseñas (los entrega la viña).
+  - M4: corregir "TÍNTO" por "TINTO" en la pieza 3 de la campaña, reubicar el texto de la pieza 2, sumar laspitras.cl a la pieza 4.
+  - M6: segundo ciclo de testeo con usuarios.
